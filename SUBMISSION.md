@@ -39,8 +39,8 @@ https://long-tail-reality-check-sol.netlify.app (verified loading and showing li
 Public GitHub repo: https://github.com/navedahmed395-create/long-tail-reality-check-sol (branch `master`). Page code is in `site/`, run notes in `README.md`.
 
 ## What Naved must supply himself
-- A **public GitHub repo** (push this folder; the README is written for it). Check the commit author before pushing.
-- A **demo video** of up to 3 minutes (YouTube, Loom or X, viewable by anyone with the link).
+- ~~Public GitHub repo~~ done: https://github.com/navedahmed395-create/long-tail-reality-check-sol (commits authored as Naved Ahmed via GitHub noreply address).
+- A **demo video** of up to 3 minutes (YouTube, Loom or X, viewable by anyone with the link). A 1:51 recording is ready as demo.mp4 (kept out of git); upload it and paste the link.
 - Claim the free CoinGecko Analyst key through the access form by 12 Dec 23:59 UTC (13 Dec 3:59 AM Dubai) if he wants it; the site does not need it. Never put the key in the repo or in a deployed `config.js`.
 - Optional but encouraged by the listing: share progress on X tagging @coingecko_api and @superteam (not a submission field).
 - The submit form fields themselves were not visible in the page text I could read (the form sits behind Superteam login). Expect: live link, GitHub repo, video link, plus the usual Earn fields (wallet/profile). Check the form when he submits.
