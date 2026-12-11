@@ -36,7 +36,7 @@ native tokens were about 19% of the combined market cap of the 1,000 coins check
 https://long-tail-reality-check-sol.netlify.app (verified loading and showing live CoinGecko data on 6 Dec 2026)
 
 ## Source location
-`/workspace/coingecko-bounty/` on the box (git repo with one local commit; no remote yet). Page code is in `site/`, run notes in `README.md`.
+Public GitHub repo: https://github.com/navedahmed395-create/long-tail-reality-check-sol (branch `master`). Page code is in `site/`, run notes in `README.md`.
 
 ## What Naved must supply himself
 - A **public GitHub repo** (push this folder; the README is written for it). Check the commit author before pushing.

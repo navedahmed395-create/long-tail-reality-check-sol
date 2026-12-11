@@ -4,6 +4,7 @@ A static analytics dashboard that asks one question: **how real is Solana's long
 It uses CoinGecko API data to show who holds the value among ~1,000 Solana-ecosystem coins, which coins trade far above their size, and how thin the newest on-chain Solana pools actually are. A plain-language "readout" at the top is written automatically from the live numbers.
 
 - **Live demo:** https://long-tail-reality-check-sol.netlify.app
+- **Source:** https://github.com/navedahmed395-create/long-tail-reality-check-sol
 - **Track:** Long Tail: Analytics, Data & Media with CoinGecko Data (Superteam Earn)
 - No backend, no build step, no key required. Plain HTML + ES modules + Chart.js (CDN).
 
@@ -24,7 +25,7 @@ It uses CoinGecko API data to show who holds the value among ~1,000 Solana-ecosy
 ## Run it
 
 ```bash
-git clone <this repo> && cd long-tail-reality-check
+git clone https://github.com/navedahmed395-create/long-tail-reality-check-sol && cd long-tail-reality-check-sol
 npm start            # serves ./site at http://localhost:8080 (needs python3)
 # or any static server: npx serve site
 npm test             # unit tests for the analytics functions (Node 18+)
