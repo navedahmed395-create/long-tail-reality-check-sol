@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Reality Check — Solana · built on CoinGecko API data</title>
+<meta name="description" content="How much of Solana's 'long tail' is real? Market-cap concentration, turnover, and on-chain liquidity for ~1,000 CoinGecko-listed Solana coins and the newest Solana pools. Data: CoinGecko API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a1530'/%3E%3Cpath d='M5 22c4-1 5-9 9-9s4 8 8 8 4-6 5-9' stroke='%239b87f5' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><span>Long Tail Reality Check <em>Solana</em></span></div>
+    <nav>
+      <a href="#shape">Shape</a><a href="#turnover">Turnover</a><a href="#onchain">On-chain</a><a href="#trending">Trending</a><a href="#check">Token check</a><a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">Analytics · Solana · CoinGecko API</p>
+    <h1>Listed is not liquid. <span class="grad">How real is Solana's long tail?</span></h1>
+    <p class="lede">Hundreds of Solana tokens have a price on CoinGecko. This page shows who holds the value, which tokens trade far more than their size suggests, and how thin the newest on-chain pools really are, using live CoinGecko API data.</p>
+    <div class="statusbar" id="statusbar" aria-live="polite"></div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Coin universe">
+        <button class="seg-btn on" data-scope="native">Native tokens only</button>
+        <button class="seg-btn" data-scope="all">All Solana-ecosystem coins</button>
+      </div>
+      <button id="refresh" class="ghost">↻ Refresh</button>
+    </div>
+  </section>
+
+  <section class="card readout" id="readout">
+    <h2>The readout <span class="tag">auto-written from the data below</span></h2>
+    <ol id="insights" class="insights"><li class="muted">Loading data…</li></ol>
+  </section>
+
+  <section id="shape" class="block">
+    <div class="block-head"><h2>1 · The shape of the tail</h2><p>CoinGecko's “Solana Ecosystem” category holds <span id="n-all">…</span> coins we fetched (largest by market cap). Not all are the tokens people mean by “long tail”, so we sort them first.</p></div>
+    <div class="grid two">
+      <article class="card"><h3>What kind of assets are these?</h3><div class="chart-box short"><canvas id="ch-seg"></canvas></div><p class="note" id="seg-note"></p></article>
+      <article class="card"><h3>Count vs. weight by size bucket</h3><div class="chart-box short"><canvas id="ch-dist"></canvas></div><p class="note">Bars compare the share of coins in each size bucket with the share of total market cap they hold.</p></article>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <article class="card"><h3>Memecoins vs. everything else <span class="tag" id="meme-tag"></span></h3><div id="meme-table" class="table-wrap"></div></article>
+  </section>
+
+  <section id="turnover" class="block">
+    <div class="block-head"><h2>2 · Who trades far above their weight?</h2><p>Turnover = 24h volume ÷ market cap. Most healthy tokens turn over a small fraction of their cap daily; a ratio above 1 means the whole market cap changed hands within a day. That can be real attention, thin supply, or churn, so treat it as a reason to look closer, not a verdict.</p></div>
+    <div class="grid two">
+      <article class="card"><h3>Market cap vs. turnover</h3><div class="chart-box"><canvas id="ch-scatter"></canvas></div><p class="note">Each dot is one coin (log scales). Dots high on the chart trade a lot relative to their size.</p></article>
+      <article class="card"><h3>Highest turnover (market cap ≥ $1M)</h3><div id="turn-table" class="table-wrap"></div></article>
+    </div>
+    <article class="card">
+      <div class="card-head"><h3>Long-tail movers <span class="muted small">($1M–$100M market cap, ≥ $100k 24h volume)</span></h3>
+        <div class="seg small" role="group" aria-label="Window"><button class="seg-btn on" data-win="24h">24h</button><button class="seg-btn" data-win="7d">7d</button></div></div>
+      <div class="grid two inner"><div><h4 class="up">Gainers</h4><div id="mv-up" class="table-wrap"></div></div><div><h4 class="down">Losers</h4><div id="mv-down" class="table-wrap"></div></div></div>
+    </article>
+  </section>
+
+  <section id="onchain" class="block">
+    <div class="block-head"><h2>3 · On-chain: how deep are the newest pools?</h2><p>The <span id="n-pools">…</span> most recently created Solana pools from CoinGecko's on-chain data (GeckoTerminal). Liquidity is the USD value locked in the pool; it sets how much you can trade before moving the price. This is a snapshot of new pools, not a survival study.</p></div>
+    <div class="grid two">
+      <article class="card"><h3>New pools by liquidity</h3><div class="chart-box short"><canvas id="ch-liq"></canvas></div></article>
+      <article class="card"><h3>By DEX / launchpad</h3><div id="dex-table" class="table-wrap"></div><p class="note">“Quiet” = fewer than 10 trades in 24h. Pools without liquidity data are counted separately.</p></article>
+    </div>
+  </section>
+
+  <section id="trending" class="block">
+    <div class="block-head"><h2>4 · Trending, with a liquidity reality check</h2><p>What's hot is not always what's tradeable. Pools are flagged when liquidity is thin. Click a row to run the token check.</p></div>
+    <div class="grid two wide-left">
+      <article class="card"><h3>Trending Solana pools (24h)</h3><div id="tp-table" class="table-wrap"></div></article>
+      <article class="card"><h3>Trending coins on CoinGecko</h3><div id="tc-table" class="table-wrap"></div><p class="note">Search-trending across all chains, not only Solana.</p></article>
+    </div>
+  </section>
+
+  <section id="check" class="block">
+    <div class="block-head"><h2>5 · Token check</h2><p>Paste any Solana token mint address to read on-chain facts from CoinGecko's on-chain data: who holds it, whether the mint can still print more, and how deep its pools are.</p></div>
+    <article class="card">
+      <form id="check-form" class="check-form" autocomplete="off">
+        <input id="mint" type="text" spellcheck="false" placeholder="Solana token mint address, e.g. So111…1112" aria-label="Solana token mint address">
+        <button type="submit">Check token</button>
+        <button type="button" class="ghost" id="try-sol">Try wrapped SOL</button>
+      </form>
+      <div id="check-out" class="check-out muted">Nothing checked yet.</div>
+    </article>
+  </section>
+
+  <section id="method" class="block">
+    <div class="block-head"><h2>Method &amp; caveats</h2></div>
+    <article class="card prose">
+      <ul>
+        <li><b>Market caps are global.</b> CoinGecko reports a coin's total market cap across all chains, so multi-chain assets in the Solana category (USDT, USDC, wrapped BTC…) count in full even though only part of their supply lives on Solana. That is one more reason the default view is “native tokens only”.</li>
+        <li><b>Universe.</b> Up to 1,000 coins from CoinGecko's <code>solana-ecosystem</code> category, ordered by market cap. The smallest we reach is shown in the stats; coins below that are not counted, so the real tail is longer than what is shown here.</li>
+        <li><b>Segments are a heuristic.</b> Stablecoins, tokenized stocks/ETFs and wrapped assets are recognised by name, id, price and 7d stability. A few edge cases will be misfiled. Switch to “All Solana-ecosystem coins” to see everything unfiltered.</li>
+        <li><b>Memecoin tag</b> uses the top 500 coins of CoinGecko's <code>solana-meme-coins</code> category; memes beyond that are counted as “other native”.</li>
+        <li><b>Turnover</b> uses CoinGecko's reported 24h volume, which can include wash trading and is not always comparable across venues.</li>
+        <li><b>New-pool numbers</b> are a point-in-time snapshot of the newest pools. They show how thin launches are right now; they do not follow tokens over time.</li>
+        <li>Not financial advice. Data is cached for a few minutes in your browser to respect API rate limits. If the live API is unreachable the page falls back to a dated snapshot and says so at the top.</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="attr">Price and market data powered by <a href="https://www.coingecko.com/en/api?utm_source=long-tail-reality-check&utm_medium=referral" target="_blank" rel="noopener">CoinGecko API</a> · On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=long-tail-reality-check&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a></p>
+    <p class="muted small">Independent project made for the Solana × CoinGecko API “Long Tail” hackathon. Not affiliated with or endorsed by CoinGecko or Solana.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

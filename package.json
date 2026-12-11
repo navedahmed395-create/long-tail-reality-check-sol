@@ -1,0 +1,14 @@
+{
+  "name": "long-tail-reality-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solana long-tail analytics dashboard on CoinGecko API data",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory site",
+    "test": "node test/analytics.test.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "config": "node scripts/make-config.mjs"
+  },
+  "license": "MIT"
+}
